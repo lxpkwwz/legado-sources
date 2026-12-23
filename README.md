@@ -15,7 +15,7 @@ Legado 3.0（LegadoTeam/legado）用的书源 / 订阅源，网络导入链接�
 
 站上所有图片（封面+正文图，pic.ksfwni.cn）都是 AES-128-CBC/NoPadding 加密，直链在浏览器里也打不开。视频源用 `coverDecodeJs` / `imageDecode` 在 App 内解密。订阅源没有图片解密字段，所以订阅源版只能看文字和标题，图片打不开，别当主力用。
 
-当前源地址是 2026-12-23 19:41 核对的最新地址 https://peitkd.bjkzckhpe.cc（备用 https://nqyyfgdg.dukqtqpl.cc；老地址 peitkd.ywkcoyas.cc 已 301 到新地址）。线路会轮换，失效时去发布页 https://www.sqmxdkuv.cc/ 查新的“最新地址”，只改源地址即可，规则不用改。
+当前抓取地址是 2026-12-23 19:41 核对的最新地址 https://peitkd.bjkzckhpe.cc（备用 https://nqyyfgdg.dukqtqpl.cc；老地址 peitkd.ywkcoyas.cc 已 301 到新地址）。源地址固定是主站 https://51cg1.com ，不会跟着线路换。线路会轮换，失效时去发布页 https://www.sqmxdkuv.cc/ 查新的“最新地址”，只改抓取地址即可，规则不用改。
 
 正文已去掉顶部广告块、第一段“最新地址”提示段和空的播放器占位，图片懒加载地址已换成 src。列表里有 2 篇纯图卡片无标题，详情页站上没有播放量和时长。
 
@@ -28,6 +28,16 @@ Legado 3.0（LegadoTeam/legado）用的书源 / 订阅源，网络导入链接�
 51品茶在站上菜单里找不到是正常的：它只在站内嵌的路由表（首页源码里的 router JSON）里有，菜单上没有这个入口。直接链接是 https://peitkd.bjkzckhpe.cc/category/51by/ ，打开是正常的分类页（页内标题就是“51品茶”，23 篇文章，都是包养类的帖子；浏览器标题栏写的是“51包养”）。
 
 2026-12-23 19:20 补分类时顺带发现线路轮换了：老地址 peitkd.nmokbqch.cc 已 301 到新地址 peitkd.ywkcoyas.cc；19:41 又轮换一次，peitkd.ywkcoyas.cc 已 301 到 peitkd.bjkzckhpe.cc，源地址已换成新的。分类页 29 个都实测过（每个 200 且有文章）。
+
+## 重新导入是更新，不是新增
+
+源地址（bookSourceUrl）固定用主站 https://51cg1.com ，它是阅读里的主键，换了就会被认成新源、每次导入都多一条。实际抓取用的都是绝对地址，走当前最新线路。线路轮换只改抓取地址，源地址不动，所以重新网络导入就是直接覆盖更新，不会再新增。
+
+注意：2026-12-23 这次改完，源地址从 peitkd.bjkzckhpe.cc 换成了 51cg1.com，导入时还会显示一次“新增”，把旧的那条删掉就行，这是最后一次；往后就都是更新了。
+
+## 详情里的图片横向占满
+
+详情里的图片地址后面带 `,{"width":"100%"}` 参数，阅读会按可用宽度横向占满显示，竖图也会拉满宽度、高度按比例。这是阅读自带的机制（`GlideImageGetter` 读图片地址里的 `width` 参数，`OkHttpStreamFetcher` 请求时会自动去掉这段参数再去取图，不影响解密）。
 
 ## 为什么只留视频源
 
